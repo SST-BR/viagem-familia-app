@@ -1883,6 +1883,45 @@ if(foraDoAppsScript() && 'serviceWorker' in navigator){
   });
 }
 
+/* Botão próprio de instalação (só nas telas do GitHub Pages):
+ * se o item do menu do Chrome não responder, este botão chama
+ * diretamente a caixa oficial de instalação do navegador. */
+if(foraDoAppsScript()){
+  var promptInstalar = null;
+  var botaoInstalar = document.createElement('button');
+  botaoInstalar.type = 'button';
+  botaoInstalar.textContent = 'Instalar aplicativo';
+  botaoInstalar.setAttribute('aria-label', 'Instalar aplicativo');
+  botaoInstalar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' +
+    'bottom:calc(18px + env(safe-area-inset-bottom));z-index:9999;display:none;' +
+    'border:0;border-radius:99px;padding:14px 22px;font:800 16px inherit;' +
+    'color:#fff;background:linear-gradient(90deg,#ff7a59,#ffb84d);' +
+    'box-shadow:0 10px 28px rgba(10,79,92,.35);cursor:pointer';
+  document.body.appendChild(botaoInstalar);
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    promptInstalar = e;
+    if(!window.matchMedia('(display-mode: standalone)').matches){
+      botaoInstalar.style.display = 'block';
+    }
+  });
+  botaoInstalar.addEventListener('click', function(){
+    if(!promptInstalar) return;
+    botaoInstalar.disabled = true;
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function(){
+      promptInstalar = null;
+      botaoInstalar.style.display = 'none';
+    }).catch(function(){
+      botaoInstalar.disabled = false;
+    });
+  });
+  window.addEventListener('appinstalled', function(){
+    promptInstalar = null;
+    botaoInstalar.style.display = 'none';
+  });
+}
+
 function chamar(fn, arg){
   var aparelho = contextoAparelho();
   var payload;
