@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "viagem-v3";
+const CACHE = "viagem-v4";
 const SHELL = [
   "./",
   "./index.html",
