@@ -2091,7 +2091,8 @@ function formularioAberto(){
 }
 function atualizarDadosAutomatico(motivo, forcar){
   if(atualizandoDados || !D) return Promise.resolve(false);
-  if(typeof google === 'undefined' || !google.script)
+  if(!foraDoAppsScript() &&
+     (typeof google === 'undefined' || !google.script))
     return Promise.resolve(false);
   if(document.hidden && !forcar) return Promise.resolve(false);
   if(!forcar && formularioAberto()) return Promise.resolve(false);
@@ -2110,7 +2111,8 @@ function atualizarDadosAutomatico(motivo, forcar){
 
 function carregar(){
   $('erro').classList.add('oculto');
-  if(typeof google === 'undefined' || !google.script){
+  if(!foraDoAppsScript() &&
+     (typeof google === 'undefined' || !google.script)){
     $('carregando').classList.add('oculto');
     $('erro').classList.remove('oculto');
     $('erroTexto').textContent = 'Este arquivo é a interface do app e só ' +
